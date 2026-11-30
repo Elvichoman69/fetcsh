@@ -16,7 +16,15 @@ update ()
     sudo cp ./fetcsh /usr/local/bin &&
     echo "fetcsh updated succesfully"
 }
-while getopts "ui" option; do
+help ()
+{
+    echo "fetcsh install script"
+    echo "options:"
+    echo "-i: install fetcsh"
+    echo "-u: update fetcsh"
+}
+
+while getopts "uih" option; do
     case $option in
         u) #update
         passed_an_option=1
@@ -24,6 +32,13 @@ while getopts "ui" option; do
         i) #install
         passed_an_option=1
         install;;
+        h) #help
+        help
+        exit;;
+       \?)
+        echo "Error: invalid option"
+        help
+        exit;;
     esac
 done
 if [ "passed_an_option" = 0 ]
