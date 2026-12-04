@@ -48,7 +48,7 @@ kern=$(uname -r)
 #a simply useless fetch script
 # by elvichoman o algo
 # 
-os=$(cat /etc/os-release | grep PRETTY_NAME | cut -c 13-100)
+os=$(cat /etc/os-release | grep PRETTY_NAME | cut -c 13-100 | sed "s/'//g")
 dp=$XDG_SESSION_TYPE
 wm="$XDG_CURRENT_DESKTOP ($dp)"
 shell=$(echo $SHELL | cut -c 6-100)
