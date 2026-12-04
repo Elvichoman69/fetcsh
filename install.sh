@@ -1,19 +1,19 @@
 #!/bin/sh
 install ()
 {
-    mkdir /home/$USER/.fetcsh &&
-    cp -r ./ascii /home/$USER/.fetscsh &&
-    chmod 777 ./fetcsh &&
-    sudo cp ./fetcsh /usr/local/bin &&
+    mkdir /home/$USER/.fetcsh 
+    cp -r ./ascii /home/$USER/.fetscsh 
+    chmod 777 ./fetcsh 
+    sudo cp ./fetcsh /usr/local/bin 
     echo "fetcsh installed succesfully"
 }
 update ()
 {
-    rm -r /home/$USER/.fetcsh/ascii &&
-    sudo rm /usr/local/bin/fetch &&
-    cp -r ./ascii /home/$USER/fetcsh &&
-    chmod 777 ./fetcsh &&
-    sudo cp ./fetcsh /usr/local/bin &&
+    rm -r /home/$USER/.fetcsh/ascii 
+    sudo rm /usr/local/bin/fetch 
+    cp -r ./ascii /home/$USER/.fetcsh 
+    chmod 777 ./fetcsh 
+    sudo cp ./fetcsh /usr/local/bin 
     echo "fetcsh updated succesfully"
 }
 help ()
@@ -22,14 +22,17 @@ help ()
     echo "-i: install fetcsh"
     echo "-u: update fetcsh"
     echo "-h: show help message"
+}
 while getopts "uih" option; do
     case $option in
         u) #update
         passed_an_option=1
-        update;;
+        update
+        exit;;
         i) #install
         passed_an_option=1
-        install;;
+        install
+        exit;;
         h) #help
         help
         exit;;
@@ -38,6 +41,7 @@ while getopts "uih" option; do
         help
         exit;;
     esac
+passed_an_option=0
 done
 if [ "passed_an_option" = 0 ]
 then
@@ -46,3 +50,4 @@ else
     echo "finnished"
 fi
 
+echo "hey ts is working"
