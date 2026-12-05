@@ -1,15 +1,23 @@
 #!/bin/sh
-ver="V0.1"
+ver="V0.2"
 version ()
 {
-	echo "fetcsh $ver"
-	echo ""a simply useless fetch script"" 
+	echo "
+  __      _           _              ___   ____  
+ / _| ___| |_ ___ ___| |__   __   __/ _ \ |___ \ 
+| |_ / _ \ __/ __/ __| '_ \  \ \ / / | | |  __) |
+|  _|  __/ || (__\__ \ | | |  \ V /| |_| | / __/ 
+|_|  \___|\__\___|___/_| |_|   \_/  \___(_)_____|
+        a simply useless fetch script
+		  Elvichoman" 
 }
 debug ()
 { 
   debug=1
   echo "debug mode"
+  echo "fetcsh $ver"
 }
+
 help ()
 {
 	echo "         fetcsh"
@@ -19,14 +27,14 @@ help ()
 	echo "-h: show this help message"
 	echo "-d: debug mode"
 	echo "-v: show version number"
-	echo "-a: change ascii art"
+	echo "-l [name] : change logo"
 	echo
-	echo "fetcsh 0.1, elvichoman"
+	echo "fetcsh $ver, elvichoman"
 }
 
 	
 ascii_has_been_changed=0
-while getopts "hdva:" option; do
+while getopts "hdvl:" option; do
    case $option in
 	h) #help message
 	  help
@@ -36,7 +44,7 @@ while getopts "hdva:" option; do
 	v) #version
 		version
 		exit;;
-	a) #ascii
+	l) #logo
 		chosen_logo=$OPTARG
 		ascii_has_been_changed=1;;	
 	\?) #invalid
@@ -44,7 +52,7 @@ while getopts "hdva:" option; do
 	  exit;;
    esac
 done
-kern=$(uname -r)
+
 #a simply useless fetch script
 # by elvichoman o algo
 # 
@@ -53,16 +61,28 @@ dp=$XDG_SESSION_TYPE
 wm="$XDG_CURRENT_DESKTOP ($dp)"
 shell=$(echo $SHELL | cut -c 6-100)
 init=$(ps -p 1 -o comm=)
-hostinfo="$(whoami)@$(cat /etc/hostname)"
 logo=$(cat /etc/os-release | grep ID -m 1 | cut -c 4-100 | sed "s/'//g")
 showlogo=1
+returncolor="\033[0m"
+returncolore="\e[0m"
+kern=$(uname -r)
 
 if [ "$ascii_has_been_changed" = 1 ]
 then
 	logo=$chosen_logo	
 	fi
 path_to_ascii="/home/$USER/.fetcsh/ascii/$logo"	
+colorfile=$logo
+if [ "debug" = 1 ]
+	then
+		cat "/home/$USER/.fetcsh/colors/$colorfile" || colorfile=default
+		source "/home/$USER/.fetcsh/colors/$colorfile"
+	else
+		cat "/home/$USER/.fetcsh/colors/$colorfile" &> /dev/null || colorfile=default
+		source "/home/$USER/.fetcsh/colors/$colorfile" 2> /dev/null
+	fi
 
+hostinfo="$color$(whoami)$returncolor@$color$(cat /etc/hostname)$returncolor"
 tty="$(tty)"
 #debug
 #dp=tty
@@ -82,21 +102,22 @@ if [ "$chosen_logo" = "disable" ]
 
 if [ "$showlogo" = 1 ]
 	then
+		printf "$color"
 		cat $path_to_ascii 2> /dev/null || cat /home/$USER/.fetcsh/ascii/linux		
+		printf "$returncolor"
 	fi
-
 printf "$hostinfo\n"              
 printf " ------------ \n"
-printf "os:	 $os \n"
-printf "kernel:	 $kern \n"
-printf "session: $sessioninfo \n"       
-printf "shell:	 $shell \n"
-printf "init:    $init \n"
+printf "$color os:$returncolor \t \t$os \n"
+printf "$color kernel:$returncolor \t$kern \n"
+printf "$color session:$returncolor \t$sessioninfo \n"       
+printf "$color shell:$returncolor \t$shell \n"
+printf "$color init:$returncolor \t \t$init \n"
 #debug
 if [ "$debug" = 1 ] 
 then
-echo "---------
-debug:
-session_info:$sessioninfo session_type:$dp window_manager:$wm tty_number:$tty ascii_changed:$ascii_has_been_changed chosen_logo:$chosen_logo show_logo:$showlogo"
+printf " --------- \n
+debug: \n
+session_info:$sessioninfo session_type:$dp window_manager:$wm tty_number:$tty ascii_changed:$ascii_has_been_changed chosen_logo:$chosen_logo show_logo:$showlogo colors:$color main color $returncolor"
 fi
 

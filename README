@@ -1,25 +1,30 @@
-  __      _           _     
- / _| ___| |_ ___ ___| |__  
-| |_ / _ \ __/ __/ __| '_ \ 
-|  _|  __/ || (__\__ \ | | |
-|_|  \___|\__\___|___/_| |_|                            
- --a useless fetch script--
+     __      _           _     
+    / _| ___| |_ ___ ___| |__  
+   | |_ / _ \ __/ __/ __| '_ \ 
+   |  _|  __/ || (__\__ \ | | |
+   |_|  \___|\__\___|___/_| |_|                            
+ --a simply useless fetch script--
 	est-2026
+---about---
+Fetcsh is a (really) simple fetcsh script written completely in shell, being only about 100 lines long (not counting miscelanious files [colors, logos, etc].
+At this moment, it is very barebones, but I plan on expanding it.
+	---Version 0.2---
+	
+	--what's new?--
+	-added colors in the output
+	-better comand line options
+	-improved output in general
+	-removed herobrine
+	-...that's all
 
 ---install---
-just run the convenient install.sh script!, it doesn't byte (heh get it?)
-(it's really just a 4 line shell script)
----misc---
-when more ascii logos?
-	when I feel like it, come on I did this just for fun
-any cool features?
-	no.
-anything innovative?
-	no.
-anything fun?
-	no.
-why should I use this them?
+just run the convenient install.sh script!, it doesn't bite 
+(it's really just shell script, read it if you're paranoid)
+---funi(?) stuff---
+when more logos?
+	maybe
+why should I use this?
 	you shouldn't
 
 that's it, Elvichoman out.
-	
+-fetcsh V0.2 "larping intensifies"
