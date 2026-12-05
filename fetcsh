@@ -1,4 +1,6 @@
 #!/bin/sh
+#supress errors
+exec 2> /dev/null
 ver="V0.2"
 version ()
 {
@@ -35,7 +37,7 @@ help ()
 	
 ascii_has_been_changed=0
 while getopts "hdvl:" option; do
-   case $option in
+   case $option in 
 	h) #help message
 	  help
 	  exit;;
@@ -48,9 +50,10 @@ while getopts "hdvl:" option; do
 		chosen_logo=$OPTARG
 		ascii_has_been_changed=1;;	
 	\?) #invalid
-	  echo "invalid option"
+	  printf "\033[31m[!!]\033[0m invalid option \n"
+	  help
 	  exit;;
-   esac
+   esac 
 done
 
 #a simply useless fetch script

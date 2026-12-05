@@ -72,11 +72,6 @@ while getopts "uihU" option; do
         help
         exit;;
     esac
-passed_an_option=0
 done
-if [ "passed_an_option" = 0 ]
-then
-    echo "Error, you must pass an option "
-    help
-fi
-
+printf "\033[31m[!!]\033[0m you must pass an option \n"
+help
