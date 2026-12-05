@@ -1,6 +1,6 @@
 #!/bin/sh
 #supress errors
-exec 2> /dev/null
+#exec 2> /dev/null
 ver="V0.2"
 version ()
 {
@@ -29,7 +29,7 @@ help ()
 	echo "-h: show this help message"
 	echo "-d: debug mode"
 	echo "-v: show version number"
-	echo "-l [name] : change logo"
+	echo "-l [name/disable] : change logo"
 	echo
 	echo "fetcsh $ver, elvichoman"
 }
@@ -121,6 +121,6 @@ if [ "$debug" = 1 ]
 then
 printf " --------- \n
 debug: \n
-session_info:$sessioninfo session_type:$dp window_manager:$wm tty_number:$tty ascii_changed:$ascii_has_been_changed chosen_logo:$chosen_logo show_logo:$showlogo colors:$color main color $returncolor"
+session_info:$sessioninfo session_type:$dp window_manager:$wm tty_number:$tty ascii_changed:$ascii_has_been_changed chosen_logo:$chosen_logo show_logo:$showlogo colors:$color main color $returncolor \n"
 fi
 

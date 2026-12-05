@@ -19,6 +19,7 @@ update ()
     sudo rm /usr/local/bin/fetcsh &&
     echo "deleted existing executable"
     cp -r ./ascii /home/$USER/.fetcsh &&
+    cp -r ./colors /home/$USER/.fetcsh &&
     chmod 777 ./fetcsh &&
     sudo cp ./fetcsh /usr/local/bin && 
     echo "copied new files over"
@@ -50,7 +51,13 @@ uninstall ()
 		uninstall
 	fi
 }
-
+echo "
+  __      _           _       _           _        _ _           
+ / _| ___| |_ ___ ___| |__   (_)_ __  ___| |_ __ _| | | ___ _ __ 
+| |_ / _ \ __/ __/ __| '_ \  | | '_ \/ __| __/ _  | | |/ _ \  __|
+|  _|  __/ || (__\__ \ | | | | | | | \__ \ || (_| | | |  __/ |   
+|_|  \___|\__\___|___/_| |_| |_|_| |_|___/\__\__,_|_|_|\___|_|   
+V0.2"
 while getopts "uihU" option; do
     case $option in
         u) #update
