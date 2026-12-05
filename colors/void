@@ -1,2 +1,3 @@
 #!/bin/sh
-color="\033[32m"
+source /home/$USER/.fetcsh/colors/colors-master
+color=$green
