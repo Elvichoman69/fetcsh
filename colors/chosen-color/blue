@@ -1,0 +1,5 @@
+# example file for color definition
+#replace [distro color] with the desired color from the colors-master file
+#!/bin/sh
+source /home/$USER/.fetcsh/colors/colors-master
+color=$blue

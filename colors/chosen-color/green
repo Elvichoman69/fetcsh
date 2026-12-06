@@ -1,0 +1,3 @@
+#!/bin/sh
+source /home/$USER/.fetcsh/colors/colors-master
+color=$green

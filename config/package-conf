@@ -1,0 +1,15 @@
+#!/bin/sh
+# list of package managers and said commands to querry installed packages
+# uncomment your package manager of choice
+#	apt (debian/ubuntu derivatives)
+#pkg=$(apt list --installed | wc -l)
+#	portage (gentoo)
+#pkg=$(qlist -I | wc -l)
+#	pacman (arch derivatives)
+#pkg=$(pacman -Q | wc -l)
+#	rpm/yum/dnf (fedora/rhel and derivatives)
+#pkg=$(rpm -qa | wc -l)
+#	xbps (void linux) 
+#pkg=$(xbps-querry -l | wc -l)
+#	apk (alpine/chimera)
+#pkg=$(apk stats | grep installed | head -n 1 | cut -c 13-100)
