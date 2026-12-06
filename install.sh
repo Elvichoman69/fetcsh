@@ -59,7 +59,15 @@ update ()
     sudo cp -r ./colors /etc/fetcsh/
     sudo cp -r ./config /etc/fetcsh/
     echo "copied new files over"
+		read -p "Do you wish to update your config files? (this will override existing ones) [y,N]" confirm
+			if [ "$confirm" = "y" ]
+				then
+					config
+			else 
+				echo "finnishing up"
+			fi
     echo "fetcsh updated succesfully"
+			
 }
 help ()
 {
@@ -68,6 +76,7 @@ help ()
     echo "-u: update fetcsh"
     echo "-h: show help message"
     echo "-U: uninstall fetcsh"
+    echo "-c: reconfigure/update config files"
 }
 uninstall ()
 {
@@ -102,7 +111,7 @@ echo "
 | |_ / _ \ __/ __/ __| '_ \  | | '_ \/ __| __/ _  | | |/ _ \  __|
 |  _|  __/ || (__\__ \ | | | | | | | \__ \ || (_| | | |  __/ |   
 |_|  \___|\__\___|___/_| |_| |_|_| |_|___/\__\__,_|_|_|\___|_|   
-V0.2"
+V0.3"
 while getopts "uihUc" option; do
     case $option in
         u) #update

@@ -1,16 +1,17 @@
 #!/bin/sh
-ver="V0.2.1"
+ver="V0.3"
 version ()
 {
-	echo "
-  __      _           _              ___   ____  
- / _| ___| |_ ___ ___| |__   __   __/ _ \ |___ \ 
-| |_ / _ \ __/ __/ __| '_ \  \ \ / / | | |  __) |
-|  _|  __/ || (__\__ \ | | |  \ V /| |_| | / __/ 
-|_|  \___|\__\___|___/_| |_|   \_/  \___(_)_____|
-fetcsh $ver
-        a simply useless fetch script
-		  Elvichoman" 
+	printf "\033[31m
+  __      _           _              ___   _____ 
+ / _| ___| |_ ___ ___| |__   __   __/ _ \ |___ / 
+| |_ / _ \ __/ __/ __| '_ \  \ \ / / | | |  |_ \ 
+|  _|  __/ || (__\__ \ | | |  \ V /| |_| | ___) |
+|_|  \___|\__\___|___/_| |_|   \_/  \___(_)____/\033[0m 
+fetcsh $ver "
+printf '\033[36m"rice me human"\033[0m\n'
+printf      '"a simply useless fetch script"
+	    - Elvichoman\n' 
 }
 debug ()
 { 
@@ -146,7 +147,7 @@ layout
 #debug
 if [ "$debug" = 1 ] 
 then
-printf " --------- \n
+printf "\033[90m --------- \033[0m\n
 debug: \n
 session_info:$sessioninfo session_type:$dp window_manager:$wm tty_number:$tty ascii_changed:$ascii_has_been_changed chosen_logo:$chosen_logo show_logo:$showlogo colors:$color main color $returncolor path_to_color=$colorpath data_dir:$fetcsh_data \n"
 fi
