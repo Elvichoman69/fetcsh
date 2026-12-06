@@ -1,0 +1,63 @@
+#!/bin/sh
+# fetcsh layout configuration
+
+
+layout ()
+{
+	printf "$color session:$returncolor \t$sessioninfo \n"       
+	printf "$color shell:$returncolor \t$shell \n"
+	printf "$color init:$returncolor \t \t$init \n"
+	printf "$color pkgs:$returncolor \t \t$pkg \n"
+	printf "$color uptime:$returncolor \t$uptime \n"
+}
+
+
+
+session_func ()
+{
+	dp=$XDG_SESSION_TYPE
+	wm="$XDG_CURRENT_DESKTOP ($dp)"
+	
+	if [ "$dp" = "tty" ];
+		then
+			echo $sessioninfo
+			sessioninfo=$tty
+		else
+			sessioninfo=$wm
+	fi
+	tty="$(tty)"
+}
+init_func ()
+{
+	init=$(ps -p 1 -o comm=)
+}
+pkg_func ()
+{
+	source ""$fetcsh_data"/config/package-conf"
+}
+uptime_func ()
+{
+	uptime=$(uptime -p | cut -c 4-100)	
+}
+shell_func ()
+{
+	shell=$(echo $SHELL | cut -c 6-100)	
+}
+
+ 
+# modules are set here, they call on teh functions that were previously declared
+# any unused modules may be commented out in here instead of deleting the function
+set_vars ()
+{
+init_func
+shell_func
+session_func
+pkg_func
+uptime_func
+}
+# the layout for the modules is set here
+#
+# the $color $returncolor variables are needed to color the output correctly;
+# consider adding them for any custom entries
+set_vars
+

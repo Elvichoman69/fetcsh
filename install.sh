@@ -74,7 +74,7 @@ uninstall ()
 	read -p "are you sure you want to uninstall fetcsh? [y,n] " confirm
 	if [ "$confirm" = "y" ]
 		then
-		rm -r /home/$USER/.fetcsh &&
+		rm -r $datadir &&
 		echo "deleted files in /home"
 		sudo rm /usr/local/bin/fetcsh &&
 		echo "deleted executable"
@@ -89,6 +89,13 @@ uninstall ()
 		uninstall
 	fi
 }
+config ()
+{
+rm -r "$datadir/config"
+cp -r ./config "$datadir" &&
+$EDITOR "$datadir/config/package-conf"
+$EDITOR "$datadir/config/layout"
+}
 echo "
   __      _           _       _           _        _ _           
  / _| ___| |_ ___ ___| |__   (_)_ __  ___| |_ __ _| | | ___ _ __ 
@@ -96,7 +103,7 @@ echo "
 |  _|  __/ || (__\__ \ | | | | | | | \__ \ || (_| | | |  __/ |   
 |_|  \___|\__\___|___/_| |_| |_|_| |_|___/\__\__,_|_|_|\___|_|   
 V0.2"
-while getopts "uihU" option; do
+while getopts "uihUc" option; do
     case $option in
         u) #update
         passed_an_option=1
@@ -109,12 +116,15 @@ while getopts "uihU" option; do
         h) #help
         help
         exit;;
-	U) #uninstall
-	uninstall
-	exit;;
+				U) #uninstall
+				uninstall
+				exit;;
        \?) 
         echo "invalid option"
         help
+        exit;;
+        c) #config
+        config
         exit;;
     esac
 done
