@@ -60,8 +60,14 @@ done
 
 #a simply useless fetch script
 # by elvichoman o algo
-# 
+
+if [ "$(whoami)" = "root" ]
+then
+fetcsh_data="/root/.fetcsh"
+else 
 fetcsh_data="/home/$USER/.fetcsh"
+fi
+ls "$fetcsh_data" &> /dev/null || fetcsh_data=/etc/fetcsh
 os=$(cat /etc/os-release | grep PRETTY_NAME | cut -c 13-100 | sed "s/'//g")
 dp=$XDG_SESSION_TYPE
 wm="$XDG_CURRENT_DESKTOP ($dp)"
@@ -144,6 +150,6 @@ if [ "$debug" = 1 ]
 then
 printf " --------- \n
 debug: \n
-session_info:$sessioninfo session_type:$dp window_manager:$wm tty_number:$tty ascii_changed:$ascii_has_been_changed chosen_logo:$chosen_logo show_logo:$showlogo colors:$color main color $returncolor path_to_color=$colorpath\n"
+session_info:$sessioninfo session_type:$dp window_manager:$wm tty_number:$tty ascii_changed:$ascii_has_been_changed chosen_logo:$chosen_logo show_logo:$showlogo colors:$color main color $returncolor path_to_color=$colorpath data_dir:$fetcsh_data \n"
 fi
 

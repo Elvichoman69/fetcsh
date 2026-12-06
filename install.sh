@@ -1,40 +1,63 @@
 #!/bin/sh
+if [ "$(whoami)" = "root" ]
+then
+datadir="/root"
+else
+datadir="/home/$USER/.fetcsh"
+fi
+
 install ()
 {
-    mkdir /home/$USER/.fetcsh &&
+    mkdir "$datadir" &&
     echo "created .fetcsh directory in users home"
-    cp -r ./ascii /home/$USER/.fetcsh && 
-    cp -r ./colors /home/$USER/.fetcsh &&
-    cp -r ./config /home/$USER/.fetcsh &&
+    cp -r ./ascii "$datadir" && 
+    cp -r ./colors "$datadir" &&
+    cp -r ./config "$datadir" &&
     echo "copied files to said directory"
+    sudo cp -r ./ascii /etc/fetcsh/
+    sudo cp -r ./colors /etc/fetcsh/
+    sudo cp -r ./config /etc/fetcsh/
     chmod 777 ./fetcsh &&
     sudo cp ./fetcsh /usr/local/bin &&
     echo "copied binary into path"
+    config_promt
     echo "fetcsh installed succesfully"
 }
+config_promt ()
+{
     read -p "do you wish to edit relevant config files? [y,n]" confirm
-	if [ "confirm" = "y" ]
+	if [ "$confirm" = "y" ]
 		then
-		$EDITOR /home/$USER/.fetcsh/config/package-conf
-	elif [ "confirm" = "n" ]
+		$EDITOR "$datadir/config/package-conf"
+		sudo cp -r "$datadir/config/package-conf" "/etc/fetcsh"
+	elif [ "$confirm" = "n" ]
 		then
 		echo "finnished"
 	else
 		echo "invalid option"
+		config_promt
 		
-    fi 
+    fi
+} 
 
 update ()
 {
-    rm -r /home/$USER/.fetcsh/ascii &&
-    rm -r /home/$USER/.fetcsh/colors &&
+    rm -r "$datadir/ascii" && 
+    rm -r "$datadir/colors" &&
     echo "deleted existing fetcsh files in /home"
+    sudo rm -r /etc/fetcsh/ascii &&
+    sudo rm -r /etc/fetcsh/colors &&
+    sudo rm -r /etc/fetcsh/config &&
+    echo "deleted existing global fetcsh files"
     sudo rm /usr/local/bin/fetcsh &&
     echo "deleted existing executable"
-    cp -r ./ascii /home/$USER/.fetcsh &&
-    cp -r ./colors /home/$USER/.fetcsh &&
+    cp -r ./ascii "$datadir" &&
+    cp -r ./colors "$datadir" &&
     chmod 777 ./fetcsh &&
-    sudo cp ./fetcsh /usr/local/bin && 
+    sudo cp ./fetcsh /usr/local/bin &&
+    sudo cp -r ./ascii /etc/fetcsh/
+    sudo cp -r ./colors /etc/fetcsh/
+    sudo cp -r ./config /etc/fetcsh/
     echo "copied new files over"
     echo "fetcsh updated succesfully"
 }
@@ -48,13 +71,15 @@ help ()
 }
 uninstall ()
 {
-	read -p "are you sure? [y,n] " confirm
+	read -p "are you sure you want to uninstall fetcsh? [y,n] " confirm
 	if [ "$confirm" = "y" ]
 		then
 		rm -r /home/$USER/.fetcsh &&
 		echo "deleted files in /home"
 		sudo rm /usr/local/bin/fetcsh &&
 		echo "deleted executable"
+		sudo rm -r /etc/fetcsh &&
+		echo "deleted global config files"
 		echo "fetcsh uninstalled succesfully"
 	elif [ "$confirm" = "n" ]
 		then
