@@ -8,23 +8,26 @@
 ---about---
 Fetcsh is a (really) simple fetcsh script written completely in shell, being only about 100 lines long (not counting miscelanious files [colors, logos, etc].
 At this moment, it is very barebones, but I plan on expanding it.
-	---Version 0.2---
+	---Version 0.2.1---
 	
 	--what's new?--
 	-added colors in the output
 	-better comand line options
 	-improved output in general
+	-uptime output
+	-package count
+	-bases for config structure
 	-removed herobrine
-	-...that's all
+	
 
 ---install---
 just run the convenient install.sh script!, it doesn't bite 
 (it's really just shell script, read it if you're paranoid)
----funi(?) stuff---
+---fun(?) stuff---
 when more logos?
 	maybe
 why should I use this?
 	you shouldn't
 
 that's it, Elvichoman out.
--fetcsh V0.2 "larping intensifies"
+-fetcsh V0.21 "larping intensifies"

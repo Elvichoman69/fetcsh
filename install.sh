@@ -5,12 +5,25 @@ install ()
     echo "created .fetcsh directory in users home"
     cp -r ./ascii /home/$USER/.fetcsh && 
     cp -r ./colors /home/$USER/.fetcsh &&
+    cp -r ./config /home/$USER/.fetcsh &&
     echo "copied files to said directory"
     chmod 777 ./fetcsh &&
     sudo cp ./fetcsh /usr/local/bin &&
     echo "copied binary into path"
-    echo "fetcsh installed succesfully" 
+    echo "fetcsh installed succesfully"
 }
+    read -p "do you wish to edit relevant config files? [y,n]" confirm
+	if [ "confirm" = "y" ]
+		then
+		$EDITOR /home/$USER/.fetcsh/config/package-conf
+	elif [ "confirm" = "n" ]
+		then
+		echo "finnished"
+	else
+		echo "invalid option"
+		
+    fi 
+
 update ()
 {
     rm -r /home/$USER/.fetcsh/ascii &&
