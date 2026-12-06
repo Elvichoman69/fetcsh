@@ -1,7 +1,7 @@
 #!/bin/sh
 if [ "$(whoami)" = "root" ]
 then
-datadir="/root"
+datadir="/root/.fetcsh"
 else
 datadir="/home/$USER/.fetcsh"
 fi
