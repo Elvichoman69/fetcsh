@@ -6,7 +6,7 @@
  --a simply useless fetch script--
 	est-2026
 ---about---
-Fetcsh is a (really) simple fetcsh script written completely in shell, being only about 100 lines long (not counting miscelanious files [colors, logos, etc].
+Fetcsh is a (really) simple fetcsh script written completely in shell, being only about 150 lines long (not counting miscelanious files [colors, logos, etc].
 At this moment, it is very barebones, but I plan on expanding it.
 	---Version 0.2.1---
 	
