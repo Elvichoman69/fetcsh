@@ -124,7 +124,7 @@ source "$colorpath"
 
 fi 
 
-hostinfo="$color$(whoami)$returncolor@$color$(hostname)$returncolor"
+hostinfo="$color$(whoami)$returncolor@$color$(hostname 2> /dev/null || cat /etc/hostname )$returncolor"
 #debug
 #dp=tty
 
