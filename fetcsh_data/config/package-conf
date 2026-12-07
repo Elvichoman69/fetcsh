@@ -12,4 +12,4 @@
 #	xbps (void linux) 
 #pkg=$(xbps-querry -l | wc -l)
 #	apk (alpine/chimera)
-#pkg=$(apk stats | grep installed | head -n 1 | cut -c 13-100)
+#pkg=$(apk stats | grep packages | head -n 1 | cut -c 13-100)

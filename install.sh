@@ -4,6 +4,7 @@ if [ "$(whoami)" = "root" ]
 		datadir="/root/.fetcsh"
 	else
 		datadir="/home/$USER/.fetcsh"
+
 fi
 editor_set ()
 {
