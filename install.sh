@@ -7,12 +7,17 @@ if [ "$(whoami)" = "root" ]
 fi
 editor_set ()
 {
-if [ -v "$EDITOR"  ]
+	if [ -n "$EDITOR"  ]
 	then
-		editor=$EDITOR
+		read -p "will use $EDITOR, does this look good? [y,N]" confirm
+		[ "$confirm" = "y" ] || editor_select
 	else
-		read -p "type in your text editor: " editor
-fi
+		editor_select
+	fi
+}
+editor_select ()
+{
+	 read -p "type in your text editor: " EDITOR
 }
 
 install ()
@@ -35,7 +40,7 @@ config_promt ()
 		then
 		editor_set
 		cd "$datadir/config"
-		$editor "./package-conf"
+		$EDITOR "./package-conf"
 		sudo cp -r "./package-conf" "/etc/fetcsh"
 	elif [ "$confirm" = "n" ]
 		then
@@ -110,8 +115,8 @@ editor_set
 echo "$datadir"
 rm -r "$datadir/config"
 cp -r ./fetcsh_data/config "$datadir" &&
-$editor "$datadir/config/package-conf" || vi "$datadir/config/package-conf" &&
-$editor "$datadir/config/layout" || vi "$datadir/config/layout" 
+$EDITOR "$datadir/config/package-conf" &&
+$EDITOR "$datadir/config/layout"  
 }
 echo "
   __      _           _       _           _        _ _           

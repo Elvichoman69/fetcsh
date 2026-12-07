@@ -2,14 +2,16 @@
 # list of package managers and said commands to querry installed packages
 # uncomment your package manager of choice
 #	apt (debian/ubuntu derivatives)
-#pkg=$(apt list --installed | wc -l)
+#pkg="$(apt list --installed | wc -l) (apt)"
 #	portage (gentoo)
-#pkg=$(qlist -I | wc -l)
+#pkg="$(qlist -I | wc -l) (emerge)"
 #	pacman (arch derivatives)
-#pkg=$(pacman -Q | wc -l)
+#pkg="$(pacman -Q | wc -l) (pacman)"
 #	rpm/yum/dnf (fedora/rhel and derivatives)
-#pkg=$(rpm -qa | wc -l)
+#pkg="$(rpm -qa | wc -l) (rpm)"
 #	xbps (void linux) 
-#pkg=$(xbps-querry -l | wc -l)
+#pkg="$(xbps-querry -l | wc -l) (xbps)"
 #	apk (alpine/chimera)
-#pkg=$(apk stats | grep packages | head -n 1 | cut -c 13-100)
+#pkg="$(apk stats | grep packages | head -n 1 | cut -c 13-100) (apk)"
+# flatpak
+#pkg_sec="$(flatpak list | wc -l) (flatpak)"

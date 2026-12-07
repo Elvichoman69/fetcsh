@@ -25,6 +25,12 @@ init_func ()
 pkg_func ()
 {
 	source ""$fetcsh_data"/config/package-conf"
+	if [ -n "$pkg_sec" ]
+		then
+			pkg_out="$pkg, $pkg_sec"
+		else
+			pkg_out="$pkg"
+		fi
 }
 uptime_func ()
 {
@@ -37,6 +43,15 @@ shell_func ()
 bat_func ()
 {
 	bat=$(upower -b | grep percentage | cut -c 26-30 )
+}
+override_vars_func ()
+{
+	var_overrides="dp=tty; debug=1"
+	mkdir /tmp/fetcsh
+	echo "#!/bin/sh
+	$var_overrides" >> /tmp/fetcsh/overrides
+	. /tmp/fetcsh/overrides
+	rm /tmp/fetcsh/overrides
 }
 # example_func ()
 # {
@@ -88,7 +103,7 @@ layout ()
 	printf "$color session:$returncolor\t$sessioninfo \n"       
 	printf "$color shell:$returncolor \t$shell \n"
 	printf "$color init:$returncolor\t\t$init \n"
-	printf "$color pkgs:$returncolor\t\t$pkg \n"
+	printf "$color pkgs:$returncolor\t\t$pkg_out \n"
 	printf "$color uptime:$returncolor\t$uptime \n"
 	# printf "$color bat:$returncolor\t\t$bat% \n"
 	# printf "$color example:$returncolor \t$example \n"
