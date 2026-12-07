@@ -72,6 +72,7 @@ fi
 	# checking if .fetcsh exists, if it doesn't, use /etc/fetcsh
 [ -e "$fetcsh_data" ] || fetcsh_data=/etc/fetcsh
 # sourcing config file
+fetcsh_data=./fetcsh_data
 . "$fetcsh_data/config/layout"
 # information resolution
 os=$(cat /etc/os-release | grep PRETTY_NAME | cut -c 13-100 | sed "s/'//g" | sed 's/"//g')
