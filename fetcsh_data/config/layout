@@ -34,7 +34,10 @@ pkg_func ()
 }
 uptime_func ()
 {
-	uptime=$(uptime -p | cut -c 4-100)	
+	echo "$(cat /proc/uptime)/60
+	quit" >> /tmp/fetcsh/uptime
+	uptime="up $(bc /tmp/fetcsh/uptime) minutes" 
+	rm /tmp/fetcsh/uptime
 }
 shell_func ()
 {
