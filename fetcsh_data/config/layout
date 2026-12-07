@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/busybox ash
 # fetcsh layout configuration
 . "$fetcsh_data/colors/colors-master"
 
@@ -20,7 +20,7 @@ session_func ()
 }
 init_func ()
 {
-	init=$(ps -p 1 -o comm=)
+	init=$(ps | head -n 2 | tail -n 1 | cut -d " " -f 13)
 }
 pkg_func ()
 {
