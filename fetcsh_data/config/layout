@@ -1,6 +1,6 @@
 #!/bin/sh
 # fetcsh layout configuration
-source "$fetcsh_data/colors/colors-master"
+. "$fetcsh_data/colors/colors-master"
 
 # functions for the modules, each module has a function to set it's variable
 
@@ -24,7 +24,7 @@ init_func ()
 }
 pkg_func ()
 {
-	source ""$fetcsh_data"/config/package-conf"
+	. ""$fetcsh_data"/config/package-conf"
 }
 uptime_func ()
 {
