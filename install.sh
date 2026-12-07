@@ -11,7 +11,7 @@ if [ -v "$EDITOR"  ]
 	then
 		editor=$EDITOR
 	else
-		read -p "type in your text editor" editor
+		read -p "type in your text editor: " editor
 fi
 }
 
