@@ -24,7 +24,7 @@ init_func ()
 }
 pkg_func ()
 {
-	. "$fetcsh_data"/config/package-conf"
+	. "$fetcsh_data/config/package-conf"
 	if [ -n "$pkg_sec" ]
 		then
 			pkg_out="$pkg, $pkg_sec"
