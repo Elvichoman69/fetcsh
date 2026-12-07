@@ -138,7 +138,7 @@ if [ "$showlogo" = 1 ]
 	fi
 	
 printf "$hostinfo\n"              
-printf " ------------ \n"
+separator
 printf "$color os:$returncolor \t \t$os \n"
 printf "$color kernel:$returncolor \t$kern \n"
 # "$fetcsh_data/config/layout"
@@ -147,7 +147,7 @@ layout
 #debug
 if [ "$debug" = 1 ] 
 then
-printf "\033[90m --------- \033[0m\n
+printf " --------- \n
 debug: \n
 session_info:$sessioninfo session_type:$dp window_manager:$wm tty_number:$tty ascii_changed:$ascii_has_been_changed chosen_logo:$chosen_logo show_logo:$showlogo colors:$color main color $returncolor path_to_color=$colorpath data_dir:$fetcsh_data \n"
 fi

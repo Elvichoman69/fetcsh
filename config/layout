@@ -1,17 +1,8 @@
 #!/bin/sh
 # fetcsh layout configuration
+source "$fetcsh_data/colors/colors-master"
 
-
-layout ()
-{
-	printf "$color session:$returncolor \t$sessioninfo \n"       
-	printf "$color shell:$returncolor \t$shell \n"
-	printf "$color init:$returncolor \t \t$init \n"
-	printf "$color pkgs:$returncolor \t \t$pkg \n"
-	printf "$color uptime:$returncolor \t$uptime \n"
-}
-
-
+# functions for the modules, each module has a function to set it's variable
 
 session_func ()
 {
@@ -43,10 +34,34 @@ shell_func ()
 {
 	shell=$(echo $SHELL | cut -c 6-100)	
 }
+# example_func ()
+# {
+	# example="hello world"
+# }
 
+# layout and display configuration
  
-# modules are set here, they call on teh functions that were previously declared
+	# overrides
+color_override ()
+{
+	color_has_been_changed=1
+	chosen_color="disable"
+}
+logo_override ()
+{
+	logo_has_been_changed=1
+	chosen_logo="disable"
+}
+ # ricing stuff (display and aesthetics)
+sec_color=$grey
+separator ()
+{
+printf "$sec_color ------------------- $returncolor \n"
+}
+
+# modules are set here, they call on the functions that were previously declared
 # any unused modules may be commented out in here instead of deleting the function
+ 
 set_vars ()
 {
 init_func
@@ -54,10 +69,23 @@ shell_func
 session_func
 pkg_func
 uptime_func
+#color_override
+#logo_override
+#example_func
 }
+
 # the layout for the modules is set here
 #
 # the $color $returncolor variables are needed to color the output correctly;
 # consider adding them for any custom entries
+layout ()
+{
+	printf "$color session:$returncolor \t$sessioninfo \n"       
+	printf "$color shell:$returncolor \t$shell \n"
+	printf "$color init:$returncolor \t \t$init \n"
+	printf "$color pkgs:$returncolor \t \t$pkg \n"
+	printf "$color uptime:$returncolor \t$uptime \n"
+	# printf "$color example:$returncolor \t$example \n"
+}
 set_vars
 
