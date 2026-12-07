@@ -1,0 +1,3 @@
+#!/bin/sh
+. /home/$USER/.fetcsh/colors/colors-master
+color=$grey
