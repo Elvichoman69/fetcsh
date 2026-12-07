@@ -74,7 +74,7 @@ ls "$fetcsh_data" &> /dev/null || fetcsh_data=/etc/fetcsh
 # sourcing config file
 source "$fetcsh_data/config/layout"
 # information resolution
-os=$(cat /etc/os-release | grep PRETTY_NAME | cut -c 13-100 | sed "s/'//g")
+os=$(cat /etc/os-release | grep PRETTY_NAME | cut -c 13-100 | sed "s/'//g" | sed 's/"//g')
 showlogo=1
 returncolor="\033[0m"
 returncolore="\e[0m"

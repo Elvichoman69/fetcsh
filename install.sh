@@ -8,6 +8,8 @@ fi
 
 install ()
 {
+		sudo chown -R $USER:$USER ./
+		sudo chmod -R 777 ./
     mkdir "$datadir" &&
     echo "created .fetcsh directory in users home"
     cp -r ./ascii "$datadir" && 
@@ -45,6 +47,7 @@ update ()
     rm -r "$datadir/ascii" && 
     rm -r "$datadir/colors" &&
     echo "deleted existing fetcsh files in /home"
+    sudo chown -R $USER:$USER ./ &&
     sudo rm -r /etc/fetcsh/ascii &&
     sudo rm -r /etc/fetcsh/colors &&
     sudo rm -r /etc/fetcsh/config &&
@@ -53,7 +56,7 @@ update ()
     echo "deleted existing executable"
     cp -r ./ascii "$datadir" &&
     cp -r ./colors "$datadir" &&
-    chmod 777 ./fetcsh &&
+    sudo chmod -R 777 fetcsh &&
     sudo cp ./fetcsh /usr/local/bin &&
     sudo cp -r ./ascii /etc/fetcsh/
     sudo cp -r ./colors /etc/fetcsh/
