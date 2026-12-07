@@ -53,23 +53,43 @@ override_vars_func ()
 	. /tmp/fetcsh/overrides
 	rm /tmp/fetcsh/overrides
 }
+mem_func ()
+{
+	mem_used="$(free -h | cut -w -f 3 | head -n 2 | tail -n1)"
+	mem_total="$(free -h | cut -w -f 2 | head -n 2 | tail -n1)"
+	mem="$mem_used "$sec_color"/"$returncolor" $mem_total"
+}
+disk_func ()
+{
+	# device specifies which disk to follow
+	# any other devices can be followed with a copy of this function
+	device=/dev/sda3
+	disk_used=$(df -h | grep "$device" | cut -wf3)
+	disk_total=$(df -h | grep "$device" | cut -wf2)
+	disk_percent=$(df -h | grep "$device" | cut -wf5)
+	disk_mount=$(df -h | grep "$device" | cut -wf6)
+	#edit this line to change the formatting of the output
+	disk="$disk_used "$sec_color"/"$returncolor" $disk_total ("$disk_percent"%) "$sec_color"[$disk_mount]"$returncolor""
+}
 # example_func ()
 # {
 	# example="hello world"
 # }
 
-# layout and display configuration
+## layout and display configuration
  
 	# overrides
 color_override ()
 {
-	color_has_been_changed=1
-	chosen_color="disable"
+		color_has_been_changed=1
+		config_color="disable"
+		color_from_config=1
 }
 logo_override ()
 {
-	logo_has_been_changed=1
-	chosen_logo="disable"
+		ascii_has_been_changed=1
+		config_logo="disable"
+		logo_from_config=1
 }
  # ricing stuff (display and aesthetics)
 sec_color=$grey
@@ -77,7 +97,10 @@ separator ()
 {
 printf "$sec_color ------------------- $returncolor \n"
 }
-
+colors ()
+{
+	printf " $black󰝥 $red󰝥 $green󰝥 $yellow󰝥 $blue󰝥 $magenta󰝥 $cyan󰝥 $white󰝥 \n"
+}
 # modules are set here, they call on the functions that were previously declared
 # any unused modules may be commented out in here instead of deleting the function
  
@@ -88,12 +111,17 @@ shell_func
 session_func
 pkg_func
 uptime_func
-#color_override
-#logo_override
+mem_func
+disk_func
 #bat_func
 #example_func
 }
-
+overrides ()
+{
+	# logo_override
+	# color_override
+	true
+}
 # the layout for the modules is set here
 #
 # the $color $returncolor variables are needed to color the output correctly;
@@ -101,10 +129,13 @@ uptime_func
 layout ()
 {
 	printf "$color session:$returncolor\t$sessioninfo \n"       
-	printf "$color shell:$returncolor \t$shell \n"
+	printf "$color shell: $returncolor \t$shell \n"
 	printf "$color init:$returncolor\t\t$init \n"
 	printf "$color pkgs:$returncolor\t\t$pkg_out \n"
-	printf "$color uptime:$returncolor\t$uptime \n"
+	printf "$color uptime: $returncolor\t$uptime \n"
+	printf "$color mem:$returncolor\t\t$mem \n"
+	printf "$color disk:$returncolor\t\t$disk \n"
+	colors
 	# printf "$color bat:$returncolor\t\t$bat% \n"
 	# printf "$color example:$returncolor \t$example \n"
 }

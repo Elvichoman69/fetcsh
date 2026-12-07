@@ -26,7 +26,7 @@ install ()
 		sudo chmod -R 777 ./
     cp -r ./fetcsh_data "$datadir"
     echo "copied files to directory in users home"
-    sudo cp -r ./fetcsh_data /etc/fetcsh
+    sudo cp -r ./fetcsh_data/ /etc/fetcsh/
     chmod 777 ./fetcsh &&
     sudo cp ./fetcsh /usr/local/bin &&
     echo "copied binary into path"
@@ -38,10 +38,7 @@ config_promt ()
     read -p "do you wish to edit relevant config files? [y,n]" confirm
 	if [ "$confirm" = "y" ]
 		then
-		editor_set
-		cd "$datadir/config"
-		$EDITOR "./package-conf"
-		sudo cp -r "./package-conf" "/etc/fetcsh"
+		config
 	elif [ "$confirm" = "n" ]
 		then
 		echo "finnished"
@@ -68,7 +65,7 @@ update ()
     cp -r ./fetcsh_data/colors "$datadir" &&
     sudo chmod -R 777 fetcsh &&
     sudo cp ./fetcsh /usr/local/bin &&
-    sudo cp -r ./fetcsh_data /etc/fetcsh &&
+    sudo cp -r ./fetcsh_data/ /etc/fetcsh/ &&
     echo "copied new files over"
 		read -p "Do you wish to update your config files? (this will override existing ones) [y,N]" confirm
 			if [ "$confirm" = "y" ]
@@ -118,12 +115,12 @@ cp -r ./fetcsh_data/config "$datadir" &&
 $EDITOR "$datadir/config/package-conf" &&
 $EDITOR "$datadir/config/layout"  
 }
-echo "
-  __      _           _       _           _        _ _           
+printf "\033[31m
+  __      _           _       _           _        _ _          
  / _| ___| |_ ___ ___| |__   (_)_ __  ___| |_ __ _| | | ___ _ __ 
-| |_ / _ \ __/ __/ __| '_ \  | | '_ \/ __| __/ _  | | |/ _ \  __|
+| |_ / _ \ __/ __/ __| '_ \  | | '_ \/ __| __/ _  | | |/ _ \  __| 
 |  _|  __/ || (__\__ \ | | | | | | | \__ \ || (_| | | |  __/ |   
-|_|  \___|\__\___|___/_| |_| |_|_| |_|___/\__\__,_|_|_|\___|_|   
+|_|  \___|\__\___|___/_| |_| |_|_| |_|___/\__\__,_|_|_|\___|_|\033[0m \n 
 V0.3"
 while getopts "uihUc" option; do
     case $option in
