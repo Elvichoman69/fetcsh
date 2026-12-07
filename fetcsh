@@ -69,8 +69,8 @@ if [ "$(whoami)" = "root" ]
 	else 
 		fetcsh_data="/home/$USER/.fetcsh"
 fi
-	# checking if .fetcsh exists, if it does'nt, use /etc/fetcsh
-ls "$fetcsh_data" &> /dev/null || fetcsh_data=/etc/fetcsh
+	# checking if .fetcsh exists, if it doesn't, use /etc/fetcsh
+[ -e "$fetcsh_data" ] || fetcsh_data=/etc/fetcsh
 # sourcing config file
 . "$fetcsh_data/config/layout"
 # information resolution
@@ -101,11 +101,11 @@ colorfile=$logo
 		# if debug mode is on, stop suppressing errors
 if [ "$debug" = 1 ]
 	then
-		cat ""$fetcsh_data"/colors/$colorfile" 1> /dev/null || colorfile=default
-		. ""$fetcsh_data"/colors/$colorfile"
+		[ -e "$fetcsh_data/colors/$colorfile" ] || colorfile=default
+		. "$fetcsh_data/colors/$colorfile"
 	else
-		cat ""$fetcsh_data"/colors/$colorfile" &> /dev/null || colorfile=default
-		. ""$fetcsh_data"/colors/$colorfile" 2> /dev/null
+		[ "$fetcsh_data/colors/$colorfile" ] || colorfile=default
+		. "$fetcsh_data/colors/$colorfile" 2> /dev/null
 	fi
 	# if the user specified, a color, use that one
 if [ "$color_has_been_changed" = 1 ]
