@@ -60,7 +60,7 @@ update ()
     sudo rm /usr/local/bin/fetcsh &&
     echo "deleted existing executable"
     cp -r ./fetcsh_data/ascii "$datadir" &&
-    cp -r ./fetcsh_data/ascii "$datadir" &&
+    cp -r ./fetcsh_data/colors "$datadir" &&
     sudo chmod -R 777 fetcsh &&
     sudo cp ./fetcsh /usr/local/bin &&
     sudo cp -r ./fetcsh_data /etc/fetcsh &&
