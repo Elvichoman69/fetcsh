@@ -1,24 +1,27 @@
 #!/bin/sh
 if [ "$(whoami)" = "root" ]
-then
-datadir="/root/.fetcsh"
-else
-datadir="/home/$USER/.fetcsh"
+	then
+		datadir="/root/.fetcsh"
+	else
+		datadir="/home/$USER/.fetcsh"
 fi
+editor_set ()
+{
+if [ -v "$EDITOR"  ]
+	then
+		editor=$EDITOR
+	else
+		read -p "type in your text editor" editor
+fi
+}
 
 install ()
 {
 		sudo chown -R $USER:$USER ./
 		sudo chmod -R 777 ./
-    mkdir "$datadir" &&
-    echo "created .fetcsh directory in users home"
-    cp -r ./ascii "$datadir" && 
-    cp -r ./colors "$datadir" &&
-    cp -r ./config "$datadir" &&
-    echo "copied files to said directory"
-    sudo cp -r ./ascii /etc/fetcsh/
-    sudo cp -r ./colors /etc/fetcsh/
-    sudo cp -r ./config /etc/fetcsh/
+    cp -r ./fetcsh_data "$datadir"
+    echo "copied files to directory in users home"
+    sudo cp -r ./fetcsh_data /etc/fetcsh
     chmod 777 ./fetcsh &&
     sudo cp ./fetcsh /usr/local/bin &&
     echo "copied binary into path"
@@ -30,8 +33,10 @@ config_promt ()
     read -p "do you wish to edit relevant config files? [y,n]" confirm
 	if [ "$confirm" = "y" ]
 		then
-		$EDITOR "$datadir/config/package-conf"
-		sudo cp -r "$datadir/config/package-conf" "/etc/fetcsh"
+		editor_set
+		cd "$datadir/config"
+		$editor "./package-conf"
+		sudo cp -r "./package-conf" "/etc/fetcsh"
 	elif [ "$confirm" = "n" ]
 		then
 		echo "finnished"
@@ -54,13 +59,11 @@ update ()
     echo "deleted existing global fetcsh files"
     sudo rm /usr/local/bin/fetcsh &&
     echo "deleted existing executable"
-    cp -r ./ascii "$datadir" &&
-    cp -r ./colors "$datadir" &&
+    cp -r ./fetcsh_data/ascii "$datadir" &&
+    cp -r ./fetcsh_data/ascii "$datadir" &&
     sudo chmod -R 777 fetcsh &&
     sudo cp ./fetcsh /usr/local/bin &&
-    sudo cp -r ./ascii /etc/fetcsh/
-    sudo cp -r ./colors /etc/fetcsh/
-    sudo cp -r ./config /etc/fetcsh/
+    sudo cp -r ./fetcsh_data /etc/fetcsh &&
     echo "copied new files over"
 		read -p "Do you wish to update your config files? (this will override existing ones) [y,N]" confirm
 			if [ "$confirm" = "y" ]
@@ -103,10 +106,12 @@ uninstall ()
 }
 config ()
 {
+editor_set
+echo "$datadir"
 rm -r "$datadir/config"
-cp -r ./config "$datadir" &&
-$EDITOR "$datadir/config/package-conf"
-$EDITOR "$datadir/config/layout"
+cp -r ./fetcsh_data/config "$datadir" &&
+$editor "$datadir/config/package-conf" || vi "$datadir/config/package-conf" &&
+$editor "$datadir/config/layout" || vi "$datadir/config/layout" 
 }
 echo "
   __      _           _       _           _        _ _           

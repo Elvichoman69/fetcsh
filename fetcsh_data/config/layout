@@ -34,6 +34,10 @@ shell_func ()
 {
 	shell=$(echo $SHELL | cut -c 6-100)	
 }
+bat_func ()
+{
+	bat=$(upower -b | grep percentage | cut -c 26-30 )
+}
 # example_func ()
 # {
 	# example="hello world"
@@ -71,6 +75,7 @@ pkg_func
 uptime_func
 #color_override
 #logo_override
+#bat_func
 #example_func
 }
 
@@ -80,11 +85,12 @@ uptime_func
 # consider adding them for any custom entries
 layout ()
 {
-	printf "$color session:$returncolor \t$sessioninfo \n"       
+	printf "$color session:$returncolor\t$sessioninfo \n"       
 	printf "$color shell:$returncolor \t$shell \n"
-	printf "$color init:$returncolor \t \t$init \n"
-	printf "$color pkgs:$returncolor \t \t$pkg \n"
-	printf "$color uptime:$returncolor \t$uptime \n"
+	printf "$color init:$returncolor\t\t$init \n"
+	printf "$color pkgs:$returncolor\t\t$pkg \n"
+	printf "$color uptime:$returncolor\t$uptime \n"
+	# printf "$color bat:$returncolor\t\t$bat% \n"
 	# printf "$color example:$returncolor \t$example \n"
 }
 set_vars
