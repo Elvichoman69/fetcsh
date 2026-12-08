@@ -17,12 +17,12 @@ program do anything you you like.
 	--the config--
 	The config file is also a shell script, being sourced by the main program on runtime.
 	Each module is a function, declared and ran in the config file, that sets a variable
-	to be printed in the output seccion bellow. The output, likewise is a function
+	to be printed in the output section bellow. The output, likewise is a function
 	composed of printf statements, letting you control the fine grain of your output, down
-	to the formating.
+	to the formatting.
 	The config lacks a lot of abstraction; you interact directly with part of the code.
-	--the ascii/colors--
-	the ascii files are plain text stored in .fetcsh/ascii, so it is remarkably simple
+	--the ASCII/colors--
+	the ASCII files are plain text stored in .fetcsh/ascii, so it is remarkably simple
 	to add your own for a more personalized output.
 	The colors are yet again shell scripts, sourcing color variables from the colors-master
 	file in .fetcsh/colors.
@@ -63,7 +63,7 @@ just run the convenient install.sh script!, it doesn't bite
 [] package in the AUR and GURU
 [✓] expand module list
 [] add more logos
-[] fix on freebsd
+[] fix on FreeBSD
 [] fix on busybox systems
 ---fun(?) stuff---
 when more logos?
@@ -78,8 +78,8 @@ why should I use this?
 	it for me? This is mostly made for fun and for me to learn shell
 	scripting, but I'm growing proud of the results. 
 
-	The error dialog is kinda gentoo coded tbh (the [!!]). I mean, I like
-	gentoo and openrc, the output looks great, so that was kind of an
+	The error dialog is kinda Gentoo coded tbh (the [!!]). I mean, I like
+	Gentoo and openrc, the output looks great, so that was kind of an
 	inspiration for me.
 
 	The output was inspired from fastfetch, along with the command line
