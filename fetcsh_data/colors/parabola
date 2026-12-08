@@ -1,0 +1,3 @@
+#!/bin/sh
+. $fetcsh_data/colors/colors-master
+color=$magenta
