@@ -29,16 +29,18 @@ program do anything you you like.
 It all adds up to an extremely customizable program to suit your needs, which only needs
 you to know shell to configure and personalize it.
 At this momment, it isn't all that polished, but I plan on bettering and expanding it! 
-	---Version 0.3---
+	---Version 0.3.2---
 	--what's new?--
-	-new config system
-		-pick and choose modules
-		-create custom modules
-		-edit layout, separators and output
-		-override colors and logos
-	-upgrades to the legibility of the code (added comments)
-	-upgraded installer lets you edit configuration files easily
-	
+	-new default modules
+		-disk
+		-memory
+		-colors
+	-configuration improvements
+		-better overrides
+		-more config
+	-bugfixes
+		-installer copying file /etc/fetcsh incorrectly
+	-general improvements ·u·	
 
 ---install---
 just run the convenient install.sh script!, it doesn't bite 
@@ -57,9 +59,9 @@ just run the convenient install.sh script!, it doesn't bite
 	here for the one that may need it)
 
 ---checklist---
-[] make config system
+[✓] make config system
 [] package in the AUR and GURU
-[] expand module list
+[✓] expand module list
 [] add more logos
 [] fix on freebsd
 [] fix on busybox systems
@@ -68,7 +70,8 @@ when more logos?
 	maybe
 why should I use this?
 	you shouldn't
----yap---	
+---yap---
+--talk about making this--
 	Absolutely no ai was used in the making of this.
 	(I know you probably don't care but still)
 	Just because... What's the fun in making it if something else does
@@ -82,9 +85,33 @@ why should I use this?
 	The output was inspired from fastfetch, along with the command line
 	options (the syntax). The idea was inspired from fet.sh and the fact
 	that I'm an absolute larp.
+	---
+	27-12
+	I think i'll try to keep this up with the next major commits (yknow
+	it's gotta have importance).Anyways 'ere go this version's yap.
 
+	I think I have made every major needed module, sadly, session depends
+	on logind, since it uses the xdg variables. They also are broken in non
+	gnu coreutils (e.g busybox, bsd ), I suppose it comes down to variations
+	in syntax and from the POSIX standard, I'm still planning on fixing it,
+	though.
+	
+	My current feelings about this are like "oOoOooO snazzy", I mean, I designed it
+	so I would expect to like it but still. I feel it is very aesthetic,
+	(I prefer no logo, the gentoo one is kinda ugly) and because it is so
+	customizable, I feel other people might like it (not like anyone knows
+	about this).
+
+	I am still missing a lot of logos, It's boooring to add them ok?
+	That is like the main thing I'm missing right now.
+
+	I'm currently working on fixes for both bsd's and busybox on different branches,
+	I doubt they will be merged in here though, the fixes harm the output's
+	aesthetics.
+	---
+	
 	I don't have a lot more to yap about so I'll be leaving this here,
 	but fret not! I'll be sure to add more in the next version [I u I].
 
 that's it, Elvichoman out.
--fetcsh V0.3 "rice me human"
+-fetcsh V0.3.2 "rice me human"

@@ -95,7 +95,7 @@ logo_override ()
 sec_color=$grey
 separator ()
 {
-printf "$sec_color ------------------- $returncolor \n"
+printf "$sec_color ———————————————————————$returncolor \n"
 }
 colors ()
 {
