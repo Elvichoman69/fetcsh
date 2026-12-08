@@ -34,16 +34,42 @@ help ()
 	echo "-c [(black, red, green, yellow, blue, magenta, cyan)/diable] : change color"
 	echo "fetcsh $ver, elvichoman"
 }
+# selecting correct data directory
+	# if the user is root, refer to /root instead of /home 
+set_data_dir ()
+{
+if [ "$(whoami)" = "root" ]
+	then
+		fetcsh_data="/root/.fetcsh"
+	else 
+		fetcsh_data="/home/$USER/.fetcsh"
+fi
+	# checking if .fetcsh exists, if it doesn't, use /etc/fetcsh
+[ -e "$fetcsh_data" ] || fetcsh_data=/etc/fetcsh/
+}
+
+print_logos ()
+{
+	logo_array=( $(ls $fetcsh_data/ascii/) )
+	for item in ${logo_array[@]}
+		do
+			echo "$item:"
+			. $fetcsh_data/colors/$item
+			printf "$color"
+			cat $fetcsh_data/ascii/$item
+			printf "\033[0m"
+	done
+}
 	
 ascii_has_been_changed=0
-while getopts "hdvl:c:" option; do
+while getopts ":hdVl:c:p" option; do
    case $option in 
 	h) #help message
 	  help
 	  exit;;
 	d) #debug
 	  debug;;
-	v) #version
+	V) #version
 		version
 		exit;;
 	l) #logo
@@ -56,19 +82,14 @@ while getopts "hdvl:c:" option; do
 	c) #color
 		chosen_color=$OPTARG
 		color_has_been_changed=1;;
+	p) #print_logos
+		set_data_dir
+		print_logos
+		exit ;;
    esac 
 done
 
-# selecting correct data directory
-	# if the user is root, refer to /root instead of /home 
-if [ "$(whoami)" = "root" ]
-	then
-		fetcsh_data="/root/.fetcsh"
-	else 
-		fetcsh_data="/home/$USER/.fetcsh"
-fi
-	# checking if .fetcsh exists, if it doesn't, use /etc/fetcsh
-[ -e "$fetcsh_data" ] || fetcsh_data=/etc/fetcsh/
+set_data_dir
 # sourcing config file
 . "$fetcsh_data/config/layout"
 overrides 

@@ -1,5 +1,5 @@
 # example file for color definition
 #replace [distro color] with the desired color from the colors-master file
 #!/bin/sh
-source $fetcsh_data/colors/colors-master
+. $fetcsh_data/colors/colors-master
 color=$[distro color]
