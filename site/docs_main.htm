@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<body style="background-color:black; color:white" >
+<p> <i> fetcsh "a simply useless fetch script" <a href=site.htm style="color:white"> homepage  </a> </i> </p>
+<h1> documentation </h1>
+<hr>
+<h2> table of contents </h2>
+<a href="#installation" style="color:white"> <b> 1.installation </b> </a> <br>
+<a href="#configuration" style="color:white"> <b> 2.configuration </b> </a> <br>
+<a href="#package" style="color:white"> <i>   2.1.package-conf </i>  <br> </a>
+<a href="#layout" style="color:white"> <i>   2.2.layout </i> </a> <br>
+<a href="#ascii and colors" style="color:white"> <i> 1.2 ascii and colors </i> </a> <br>
+<a href="#using fetcsh" style="color:white"> <b> 3.using fetcsh </b> </a> 
+<hr>
+<section id="installation">
+<h2> installation </h2>
+<h3> using the install script </h3>
+<p> fetcsh comes with <i>install.sh</i>, an install script that provides functionality for installing, configuration, updating, and uninstalling fetcsh </p>
+<h4> Install <h4>
+<p> To install, you have to pass the -i flag, it installs necesary files and prompts you to edit your config files, which you should do most probably. </p>
+<h4> Update <h4>
+<p> The -u flag updates fetcsh with the files in the folder, it replaces files and if prompted, also replaces your config files, needing you to edit them again. </p>
+<h4> Uninstall <h4>
+<p> The -U flag uninstalls fetcsh from your system. </p>
+<h4> Configuration </h4>
+<p> The -c flag replaces your config files and promps you to edit them again, usefull for updates that affect <i>layout</i> </p>
+<hr>
+<section id=configuration>
+<h2> configuration </h2>
+<section id="package" >
+<h3 title="package me mommy" > package-conf </h3>
+<p> The <i>package-conf</i> file contains a list of package managers, select the one corresponding to your distriution uncomenting the corresponding variable, below where it's listed. <p>
+<p> This file sets the pkg variable withing the program and is called within the <i>layout</i> file </p>
+<p> For flatpak users, uncoment the corresponding line along with your distro's file manager, they are separate variables. </p>
+<img src=package-example.png alt="example package-conf using pacman and flatpak" width="562" height="297" >
+<hr>
+<section id="layout" >
+<h3> layout </h3>
+<p> <i> Layout </i> is probably the most important file in fetcsh; it declares modules, output styling and overrides </p>
+<p>  It is comprised of five main parts: functions, overrides, styling, variable setting, and layout. </p>
+<h4> functions </h4>
+<p> Functions are the ones that get the information. Most don't need intervention but <i>disk</i>, where you need to set your disk to follow (root most likely). </p>
+<p> To create yout own modules, you begin by making them as functions in here. For example, to follow another disk or partition (say you have separate /home part), you could copy the existing disk function and change the name and disk to follow. <p>  
+<img src=config_demo.png alt="configuration example of two disks" width="662" height="307" > 
+<h4> overrides </h4>
+<p> Overrides override default configurations in the output (duh): logo and color </p>
+<h4> styling </h4>
+<p> The styling section contains settings for the separators and colors </p>
+<h4> variable setting </h4>
+<p> This section contains the function calling all declared modules to set their values before displaying; if you wish to disable a default module, consider comenting it out here instead of deleting the function. </p>
+<h4> layout </h4>
+<p> <i>layout</i> sets the display: it uses printf statements to output using the declared colors. This section is called by the program; it is crucial to its correct working. </p>
+<p> Any changes to output should be done in this section. </p>
+<hr>
+<section id="ascii and colors">
+<h3> ascii and colors </h3>
+<h5> <i> oooo fancy </i> </h5>
+<h4> ascii </h4>
+<p> Ascii art is stored in plain text in <i>.fetcsh/ascii</i>, in the users home folder. They are named as the distro as it apears in <i>/etc/os-release</i>.
+<h4> colors </h4>
+<p> Colors are defined using the variables in <i>colors-master</i> and are stored in <i>.fetcsh/colors</i>.</p>
+<hr>
+<section id="using fetcsh">
+<h2> using fetcsh </h2>
+<h3> comand line options </h3>
+<p>fetcsh provides a short list of comand line options:</p>
+<p>-h: show a help message </p>
+<p>-d: enable debug mode </p>
+<p>-v: print version number and exit </p>
+<p>-l [name/disable]: disable or choose a different logo </p>
+<p>-c [color/disable]: change or disable output color </p>
+<p>-p: print all logos and exit </p>
+<hr>
+<p> <i> Elvichoman - fetcsh </i> </p>
+</body>
+</html>
