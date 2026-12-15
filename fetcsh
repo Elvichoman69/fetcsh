@@ -100,7 +100,7 @@ returncolor="\033[0m"
 returncolore="\e[0m"
 kern=$(uname -r)
 # choosing correct logo for os
-logo=$(cat /etc/os-release | grep ID -w | cut -c 4-100 | sed "s/'//g")
+logo=$(cat /etc/os-release | grep ID -w | cut -c 4-100 | sed "s/'//g" | sed 's/"//g')
 logodefault=$logo
 	#if a logo was specified, use that one
 if [ "$ascii_has_been_changed" = 1 ]

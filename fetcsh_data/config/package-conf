@@ -10,7 +10,7 @@
 #	rpm/yum/dnf (fedora/rhel and derivatives)
 #pkg="$(rpm -qa | wc -l) (rpm)"
 #	xbps (void linux) 
-#pkg="$(xbps-querry -l | wc -l) (xbps)"
+#pkg="$(xbps-query -l | wc -l) (xbps)"
 #	apk (alpine/chimera)
 #pkg="$(apk stats | grep packages | head -n 1 | cut -c 13-100) (apk)"
 # flatpak
