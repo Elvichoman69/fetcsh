@@ -1,7 +1,17 @@
 #!/bin/sh
-ver="V0.3.2"
-#fetcsh: a simply useless fetch script
-# by elvichoman o algo
+ver="V0.3.3"
+
+## fetcsh: a simply useless fetch script
+# actual description
+# A fetch script writen in shell (use bash plz (and cut plz have -w flag))
+# configurable through some unoptimaly placed files
+# -elvichoman
+#
+# why did I make a website?
+# because I can
+# I need a blog or smt..
+## end pretty header
+
 version ()
 {
 	printf "\033[31m
@@ -47,7 +57,18 @@ fi
 	# checking if .fetcsh exists, if it doesn't, use /etc/fetcsh
 [ -e "$fetcsh_data" ] || fetcsh_data=/etc/fetcsh/
 }
-
+z ()
+{
+	printf "I.. don't really know what to put here now lol\n \033[90mtake my keyboard away please\033[0m \n anyways uhh tell me or smt mwah\n"
+	# damn I hate this
+	sleep 2s
+	printf "Also check out mish and neon (neon is barely usable but anyways)\n"
+	sleep 2s
+	printf "bye \n"
+	
+}
+# array not very POSIX tho..
+# their fault not mine
 print_logos ()
 {
 	logo_array=( $(ls $fetcsh_data/ascii/) )
@@ -62,7 +83,7 @@ print_logos ()
 }
 	
 ascii_has_been_changed=0
-while getopts ":hdVl:c:p" option; do
+while getopts ":hdVl:c:pz" option; do
    case $option in 
 	h) #help message
 	  help
@@ -86,6 +107,9 @@ while getopts ":hdVl:c:p" option; do
 		set_data_dir
 		print_logos
 		exit ;;
+	z)
+		z
+		exit;;
    esac 
 done
 
@@ -93,14 +117,15 @@ set_data_dir
 # sourcing config file
 . "$fetcsh_data/config/layout"
 overrides 
-# information resolution
-os=$(cat /etc/os-release | grep PRETTY_NAME | cut -c 13-100 | sed "s/'//g" | sed 's/"//g')
+# getting dat info
+. /etc/os-release # holy variables
+os=$PRETTY_NAME
 showlogo=1
 returncolor="\033[0m"
 returncolore="\e[0m"
 kern=$(uname -r)
-# choosing correct logo for os
-logo=$(cat /etc/os-release | grep ID -w | cut -c 4-100 | sed "s/'//g" | sed 's/"//g')
+# logo file is the id (could use logo but don't wanna)
+logo=$ID
 logodefault=$logo
 	#if a logo was specified, use that one
 if [ "$ascii_has_been_changed" = 1 ]
@@ -114,7 +139,7 @@ then
 	fi
 fi
 path_to_ascii=""$fetcsh_data"/ascii/$logo"
-  # resolution for showlogo variable
+  # to show or not to show
 	# if the user disables the logo, don't show it (duh)
 if [ "$chosen_logo" = "disable" ]
 		then
@@ -123,10 +148,10 @@ if [ "$chosen_logo" = "disable" ]
 	fi
 
 # color resolution
-	# set the color file to the logo name
+	# color file has the same name as the logo
 colorfile=$logo
 	# checking if file exists
-		# if debug mode is on, stop suppressing errors
+		# debug stuff (kinda gave up on it..)
 if [ "$debug" = 1 ]
 	then
 		[ -f "$fetcsh_data/colors/$colorfile" ] || colorfile=default
@@ -135,7 +160,7 @@ if [ "$debug" = 1 ]
 		[ -f "$fetcsh_data/colors/$colorfile" ] || colorfile=default
 		. "$fetcsh_data/colors/$colorfile" 2> /dev/null
 	fi
-	# if the user specified, a color, use that one
+	# if the user specified, a color, use that one (duh x2)
 if [ "$color_has_been_changed" = 1 ]
 	then
 		if [ -n "$chosen_color" ]
@@ -160,9 +185,10 @@ fi
 hostinfo="$color$(whoami)$returncolor@$color$(hostname 2> /dev/null || cat /etc/hostname )$returncolor"
 #debug
 #dp=tty
+#do not mind my testing reveries
 
-# printing logo
-	# checking if file exists, otherwise, use a default one (Tux!<3)
+# printing logo 
+	# checking if file exists, otherwise, use a default one (Tux!<3) <-- kill me
 if [ "$showlogo" = 1 ]
 	then
 		printf "$color"
@@ -182,7 +208,7 @@ printf "$color kernel:$returncolor \t$kern \n"
 # "$fetcsh_data/config/layout"
 set_vars
 layout
-#debug
+# le hecking debug info, for figuring out what is wrong in my unoptimal code
 if [ "$debug" = 1 ] 
 then
 printf " --------- \n

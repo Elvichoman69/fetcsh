@@ -1,0 +1,4 @@
+#!/bin/sh
+# help what color is chimera
+. $fetcsh_data/colors/colors-master
+color=$red
